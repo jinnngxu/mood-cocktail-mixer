@@ -1,0 +1,47 @@
+{
+  "cocktail_id": "blend_9921_x",
+  "generated_name": "Nebula Drift · Quiet Mix",
+  "visual_style": {
+    "type": "glass_vessel",
+    "primary_color_hex": "#4B0082",
+    "secondary_color_hex": "#00CED1",
+    "fluid_viscosity": "high",
+    "particle_density": "low",
+    "motion_speed": "slow"
+  },
+  "recipe_card": {
+    "base_spirit": {
+      "name": "Deep Void Liquor",
+      "description": "A dark, steady foundation representing emotional depth."
+    },
+    "flavor_profile": [
+      {
+        "layer": "Top Notes",
+        "ingredients": ["Lavender Mist", "Cold Air"],
+        "interpretation": "Interpreted from the stillness in your voice."
+      },
+      {
+        "layer": "Mid Notes",
+        "ingredients": ["Blackberry", "Thyme"],
+        "interpretation": "Evoking a sweet but earthy grounding sensation."
+      },
+      {
+        "layer": "After Notes",
+        "ingredients": ["White Pepper"],
+        "interpretation": "A subtle sharp finish to keep you alert."
+      }
+    ],
+    "metrics": {
+      "intensity_value": 0.35,
+      "intensity_label": "Lightly Steeped",
+      "intensity_description": "A gentle wash of emotion, not overwhelming.",
+      "body_feel": "Silky"
+    }
+  },
+  "context_data": {
+    "music_bpm": 85,
+    "detected_mood": "pensive",
+    "timestamp": "2025-12-08T22:45:00Z"
+  }
+}
+
