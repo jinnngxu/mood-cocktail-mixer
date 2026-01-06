@@ -6,8 +6,22 @@
 <title>Mood Cocktail Mixer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+    @font-face {
+        font-family: 'Various';
+        src: url('assets/various/VariousdemoRegular.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    
+    @font-face {
+        font-family: 'Various Outline';
+        src: url('assets/various/VariousdemoOutline.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
     :root {
         --obsidian: #050508;
         --deep-void: #0a0a0f;
@@ -41,7 +55,7 @@
 
     body {
         background: var(--obsidian);
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
         min-height: 100vh;
         color: var(--text-primary);
         overflow-x: hidden;
@@ -161,7 +175,7 @@
     .menu-overlay.active .menu-nav li:nth-child(3) { transition-delay: 0.3s; }
 
     .menu-link {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Various', sans-serif;
         font-size: 42px;
         font-weight: 300;
         color: var(--text-secondary);
@@ -171,6 +185,7 @@
         display: inline-block;
         position: relative;
         cursor: pointer;
+        text-shadow: 0 0 10px rgba(116, 143, 252, 0.5);
     }
 
     .menu-link::after {
@@ -187,6 +202,7 @@
 
     .menu-link:hover {
         color: var(--text-primary);
+        text-shadow: 0 0 15px var(--blend-primary), 0 0 30px var(--blend-secondary), 0 0 45px var(--blend-accent);
     }
 
     .menu-link:hover::after {
@@ -195,14 +211,15 @@
 
     .menu-link.active {
         color: var(--text-primary);
+        text-shadow: 0 0 15px var(--blend-primary), 0 0 30px var(--blend-secondary), 0 0 45px var(--blend-accent);
     }
 
     .menu-link-sub {
-        font-family: 'Inter', sans-serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 11px;
         color: var(--text-muted);
-        letter-spacing: 2px;
-        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-transform: none;
         margin-top: 6px;
         display: block;
     }
@@ -308,19 +325,21 @@
     }
 
     .mixing-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 28px;
+        font-family: 'Various Outline', sans-serif;
+        font-size: 48px;
         font-weight: 300;
-        letter-spacing: 1px;
+        letter-spacing: 2px;
         text-align: center;
         opacity: 0.9;
+        text-shadow: 0 0 20px var(--blend-primary), 0 0 40px var(--blend-secondary), 0 0 60px var(--blend-accent);
     }
 
     .mixing-subtitle {
+        font-family: 'DM Sans', sans-serif;
         font-size: 13px;
         color: var(--text-secondary);
-        letter-spacing: 2px;
-        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-transform: none;
         margin-top: -10px;
     }
 
@@ -355,6 +374,22 @@
         background: rgba(255,255,255,0.15);
         color: var(--text-primary);
         border-color: rgba(255,255,255,0.2);
+    }
+
+    .audio-btn.complete-btn {
+        background: rgba(116, 143, 252, 0.2);
+        border-color: rgba(116, 143, 252, 0.4);
+    }
+
+    .audio-btn.complete-btn:not(:disabled):hover {
+        background: rgba(116, 143, 252, 0.4);
+        border-color: rgba(116, 143, 252, 0.6);
+        color: var(--text-primary);
+    }
+
+    .audio-btn.complete-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
     }
 
     .audio-btn svg {
@@ -581,7 +616,7 @@
     }
 
     .stat-value {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 24px;
         font-weight: 400;
         transition: color 0.3s ease;
@@ -610,55 +645,36 @@
 
     /* CTA Button */
     .cta-button {
-        position: relative;
-        padding: 18px 48px;
-        font-family: 'Inter', sans-serif;
-        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 12px;
         font-weight: 400;
         letter-spacing: 1px;
-        color: white;
-        background: linear-gradient(135deg, 
-            rgba(255,255,255,0.1) 0%, 
-            rgba(255,255,255,0.05) 100%
-        );
-        border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 50px;
+        color: var(--text-secondary);
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 30px;
         cursor: pointer;
-        overflow: hidden;
-        transition: all 0.4s ease;
-    }
-
-    .cta-button::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, 
-            transparent, 
-            rgba(255,255,255,0.1), 
-            transparent
-        );
-        transition: left 0.5s ease;
+        transition: all 0.3s ease;
     }
 
     .cta-button:hover {
-        background: linear-gradient(135deg, 
-            rgba(255,255,255,0.15) 0%, 
-            rgba(255,255,255,0.08) 100%
-        );
-        transform: translateY(-2px);
-        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-    }
-
-    .cta-button:hover::before {
-        left: 100%;
+        background: rgba(255,255,255,0.1);
+        border-color: rgba(255,255,255,0.2);
+        color: var(--text-primary);
     }
 
     .cta-button:disabled {
-        opacity: 0.5;
+        opacity: 0.4;
         cursor: not-allowed;
+    }
+
+    .cta-button svg {
+        width: 16px;
+        height: 16px;
     }
 
     /* ========================================
@@ -676,15 +692,16 @@
     }
 
     .cocktail-name {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 36px;
+        font-family: 'Various Outline', sans-serif;
+        font-size: 32px;
         font-weight: 300;
         letter-spacing: 2px;
         margin-bottom: 8px;
+        text-shadow: 0 0 20px var(--blend-primary), 0 0 40px var(--blend-secondary), 0 0 60px var(--blend-accent);
     }
 
     .cocktail-name-sub {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 18px;
         font-weight: 300;
         font-style: italic;
@@ -692,12 +709,91 @@
         letter-spacing: 1px;
     }
 
+    /* Flip Card Container */
+    .flip-card {
+        width: 100%;
+        max-width: 300px;
+        height: 460px;
+        perspective: 1000px;
+        cursor: pointer;
+        margin: 20px 0;
+    }
+
+    .flip-card .flip-hint {
+        display: none;
+    }
+
+    .flip-card .card-date,
+    .history-flip-card .card-date {
+        position: absolute;
+        bottom: 20px;
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+    }
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .flip-card-front {
+        background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%);
+        border: 1px solid var(--glass-border);
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .flip-card-back {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        transform: rotateY(180deg);
+        overflow-y: auto;
+    }
+
+    .flip-hint {
+        position: absolute;
+        bottom: 20px;
+        font-size: 12px;
+        color: var(--text-muted);
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
     /* Result vessel */
     .result-vessel {
         position: relative;
-        width: 220px;
-        height: 300px;
-        margin: 30px 0 50px;
+        width: 160px;
+        height: 230px;
+        margin: 15px 0 20px;
     }
 
     .result-vessel .vessel-glass {
@@ -707,16 +803,12 @@
     /* Recipe Card */
     .recipe-card {
         width: 100%;
-        max-width: 380px;
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--glass-border);
-        border-radius: 20px;
-        padding: 30px;
-        backdrop-filter: blur(10px);
+        background: transparent;
+        padding: 20px;
     }
 
     .recipe-title {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 14px;
         letter-spacing: 3px;
         text-transform: uppercase;
@@ -746,7 +838,7 @@
     }
 
     .recipe-value {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 400;
         margin-bottom: 6px;
@@ -779,7 +871,6 @@
         gap: 20px;
         margin-top: 24px;
         padding-top: 24px;
-        border-top: 1px solid rgba(255,255,255,0.05);
     }
 
     .metric {
@@ -788,7 +879,7 @@
     }
 
     .metric-value {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 28px;
         font-weight: 400;
         margin-bottom: 4px;
@@ -820,25 +911,26 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        padding: 14px 24px;
+        padding: 12px 20px;
         background: rgba(255,255,255,0.05);
         border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 12px;
-        color: var(--text-primary);
-        font-size: 13px;
+        border-radius: 30px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        letter-spacing: 1px;
         cursor: pointer;
         transition: all 0.3s ease;
     }
 
     .action-btn:hover {
         background: rgba(255,255,255,0.1);
-        transform: translateY(-2px);
+        border-color: rgba(255,255,255,0.2);
+        color: var(--text-primary);
     }
 
     .action-btn svg {
-        width: 18px;
-        height: 18px;
-        opacity: 0.7;
+        width: 16px;
+        height: 16px;
     }
 
     /* ========================================
@@ -855,11 +947,12 @@
     }
 
     .history-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 32px;
+        font-family: 'Various Outline', sans-serif;
+        font-size: 42px;
         font-weight: 300;
         letter-spacing: 2px;
         margin-bottom: 10px;
+        text-shadow: 0 0 20px var(--blend-primary), 0 0 40px var(--blend-secondary), 0 0 60px var(--blend-accent);
     }
 
     .history-subtitle {
@@ -867,27 +960,285 @@
         color: var(--text-secondary);
     }
 
-    .cocktail-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 20px;
-        max-width: 900px;
-        margin: 0 auto;
+    .history-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 30px;
     }
 
-    .history-card {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        padding: 24px;
+    .history-actions .cta-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .cocktail-grid {
+        display: flex;
+        gap: 30px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 20px 40px;
+        margin: 0 -20px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        justify-content: flex-start;
+    }
+
+    .cocktail-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* History Flip Cards */
+    .history-flip-card {
+        flex: 0 0 240px;
+        height: 380px;
+        perspective: 1000px;
         cursor: pointer;
+        scroll-snap-align: center;
+    }
+
+    .history-flip-card .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+    }
+
+    .history-flip-card.flipped .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .history-flip-card .flip-card-front,
+    .history-flip-card .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.05) 100%);
+        border: 1px solid var(--glass-border);
+    }
+
+    .history-flip-card .flip-card-front {
+        justify-content: center;
+        padding: 18px;
+    }
+
+    .history-flip-card .flip-card-back {
+        transform: rotateY(180deg);
+        overflow-y: auto;
+    }
+
+    .history-flip-card .cocktail-name {
+        font-family: 'Various Outline', sans-serif;
+        font-size: 22px;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .history-flip-card .result-vessel {
+        width: 120px;
+        height: 170px;
+        margin: 8px 0 15px;
+    }
+
+    .history-flip-card .flip-hint {
+        display: none;
+    }
+
+    .history-flip-card .recipe-card {
+        padding: 18px;
+    }
+
+    .history-flip-card .recipe-item {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+
+    .history-flip-card .recipe-value {
+        font-size: 16px;
+    }
+
+    .history-flip-card .recipe-label {
+        font-size: 9px;
+        margin-bottom: 4px;
+    }
+
+    .history-flip-card .recipe-description {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .history-flip-card .ingredient-tag {
+        padding: 3px 8px;
+        font-size: 10px;
+    }
+
+    .history-flip-card .recipe-ingredients {
+        gap: 6px;
+    }
+
+    /* Card Modal Overlay */
+    .card-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+    }
+
+    .card-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .card-modal {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 40px;
+        max-width: 420px;
+        width: 90%;
+        transform: scale(0.8) translateY(30px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+    }
+
+    .card-overlay.active .card-modal {
+        transform: scale(1) translateY(0);
+    }
+
+    .card-modal .card-color-bar {
+        height: 6px;
+        border-radius: 3px;
+        margin-bottom: 24px;
+    }
+
+    .card-modal .card-name {
+        font-family: 'Various Outline', sans-serif;
+        font-size: 32px;
+        margin-bottom: 8px;
+        text-shadow: 0 0 20px var(--blend-primary), 0 0 40px var(--blend-secondary);
+    }
+
+    .card-modal .card-mood {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    .card-modal .card-notes {
+        margin-bottom: 24px;
+    }
+
+    .card-modal .card-note {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    .card-modal .card-date {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 24px;
+    }
+
+    .card-modal-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .card-modal-btn {
+        flex: 1;
+        padding: 14px 20px;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        color: var(--text-primary);
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .card-modal-btn:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-2px);
+    }
+
+    .card-modal-btn.primary {
+        background: var(--blend-primary);
+        border-color: var(--blend-primary);
+    }
+
+    .card-modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         transition: all 0.3s ease;
     }
 
-    .history-card:hover {
-        background: rgba(255,255,255,0.05);
-        transform: translateY(-4px);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    .card-modal-close:hover {
+        background: rgba(255,255,255,0.2);
+        color: var(--text-primary);
+    }
+
+    .card-modal-wrapper {
+        position: relative;
+        transform: scale(0.8) translateY(30px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card-overlay.active .card-modal-wrapper {
+        transform: scale(1) translateY(0);
+    }
+
+    .card-modal-wrapper .card-modal-close {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        z-index: 10;
+    }
+
+    .modal-flip-card {
+        width: 340px;
+        height: 520px;
+    }
+
+    .modal-flip-card .cocktail-name {
+        font-size: 36px;
+    }
+
+    .modal-flip-card .result-vessel {
+        width: 180px;
+        height: 260px;
+        margin: 15px 0 20px;
     }
 
     .card-color-bar {
@@ -897,7 +1248,7 @@
     }
 
     .card-name {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'DM Sans', sans-serif;
         font-size: 22px;
         font-weight: 400;
         margin-bottom: 8px;
@@ -1004,8 +1355,8 @@
      SCREEN 1: MIXING INTERFACE
 ======================================== -->
 <section id="mixing-screen" class="screen active">
-    <h1 class="mixing-title">Crafting Your Blend...</h1>
-    <p class="mixing-subtitle">Let the music guide your taste</p>
+    <h1 class="mixing-title">Moody Cocktail</h1>
+    <p class="mixing-subtitle">Feeling bold, mellow, or somewhere in between?<br>Tell us your vibe today, we will vibe you a cocktail mix.</p>
 
     <!-- Audio Input Options -->
     <div class="audio-input-section">
@@ -1018,15 +1369,13 @@
             </svg>
             Microphone
         </button>
-        <label class="audio-btn" id="fileBtn">
+        <button class="audio-btn complete-btn" id="completeBtn" onclick="completeMix()" disabled>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 18V5l12-2v13"></path>
-                <circle cx="6" cy="18" r="3"></circle>
-                <circle cx="18" cy="16" r="3"></circle>
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
-            Upload Music
-            <input type="file" id="audioFile" accept="audio/*" style="display:none" onchange="loadAudioFile(event)">
-        </label>
+            Complete Mix
+        </button>
     </div>
 
     <div class="vessel-container">
@@ -1099,102 +1448,96 @@
     <div class="status-container">
         <p class="status-text" id="statusText">Select audio source to begin...</p>
     </div>
-
-    <button class="cta-button" id="completeBtn" onclick="completeMix()" disabled>
-        Complete My Blend
-    </button>
 </section>
 
 <!-- ========================================
      SCREEN 2: RESULTS PAGE
 ======================================== -->
 <section id="result-screen" class="screen">
-    <div class="result-header">
-        <h1 class="cocktail-name" id="cocktailName">Nebula Drift</h1>
-        <p class="cocktail-name-sub" id="cocktailNameSub">Based on your music</p>
-    </div>
-
-    <div class="result-vessel">
-        <div class="vessel-glass">
-            <div class="liquid-wrapper">
-                <div class="blob blob-1"></div>
-                <div class="blob blob-2"></div>
-                <div class="blob blob-3"></div>
+    <div class="flip-card" id="flipCard" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+            <!-- FRONT: Cocktail Visual -->
+            <div class="flip-card-front">
+                <h1 class="cocktail-name" id="cocktailName">Nebula Drift</h1>
+                
+                <div class="result-vessel">
+                    <div class="vessel-glass">
+                        <div class="liquid-wrapper">
+                            <div class="blob blob-1"></div>
+                            <div class="blob blob-2"></div>
+                            <div class="blob blob-3"></div>
+                        </div>
+                        <div class="bubbles">
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                            <div class="bubble"></div>
+                        </div>
+                        <div class="glass-shine"></div>
+                        <div class="glass-edge"></div>
+                    </div>
+                </div>
+                
+                <p class="card-date" id="resultDate">Jan 6, 2026</p>
             </div>
-            <div class="bubbles">
-                <div class="bubble"></div>
-                <div class="bubble"></div>
-                <div class="bubble"></div>
-            </div>
-            <div class="glass-shine"></div>
-            <div class="glass-edge"></div>
-        </div>
-    </div>
+            
+            <!-- BACK: Recipe Card -->
+            <div class="flip-card-back">
+                <div class="recipe-card">
+                    <div class="recipe-item">
+                        <div class="recipe-label">Base Spirit</div>
+                        <div class="recipe-value" id="baseSpirit">Loading...</div>
+                        <div class="recipe-description" id="baseSpiritDesc">Matched to your audio signature.</div>
+                    </div>
 
-    <div class="recipe-card">
-        <h2 class="recipe-title">Your Music-Matched Recipe</h2>
+                    <div class="recipe-item">
+                        <div class="recipe-label">Ingredients</div>
+                        <div class="recipe-ingredients" id="ingredientsList">
+                            <span class="ingredient-tag">Loading...</span>
+                        </div>
+                        <div class="recipe-description" id="ingredientsDesc">Crafted from frequency analysis.</div>
+                    </div>
 
-        <div class="recipe-item">
-            <div class="recipe-label">Base Spirit</div>
-            <div class="recipe-value" id="baseSpirit">Loading...</div>
-            <div class="recipe-description" id="baseSpiritDesc">Matched to your audio signature.</div>
-        </div>
+                    <div class="recipe-item">
+                        <div class="recipe-label">Instructions</div>
+                        <div class="recipe-description" id="instructions">Loading...</div>
+                    </div>
 
-        <div class="recipe-item">
-            <div class="recipe-label">Ingredients</div>
-            <div class="recipe-ingredients" id="ingredientsList">
-                <span class="ingredient-tag">Loading...</span>
-            </div>
-            <div class="recipe-description" id="ingredientsDesc">Crafted from frequency analysis.</div>
-        </div>
-
-        <div class="recipe-item">
-            <div class="recipe-label">Instructions</div>
-            <div class="recipe-description" id="instructions">Loading...</div>
-        </div>
-
-        <div class="metrics-row">
-            <div class="metric">
-                <div class="metric-value" id="intensityValue">--</div>
-                <div class="metric-label">Intensity</div>
-                <div class="metric-desc" id="intensityLabel">Based on energy</div>
-            </div>
-            <div class="metric">
-                <div class="metric-value" id="bodyFeel">--</div>
-                <div class="metric-label">Body Feel</div>
-                <div class="metric-desc" id="bodyDesc">From tempo</div>
-            </div>
-            <div class="metric">
-                <div class="metric-value" id="moodValue">--</div>
-                <div class="metric-label">BPM</div>
-                <div class="metric-desc" id="moodLabel">Detected</div>
+                    <div class="metrics-row">
+                        <div class="metric">
+                            <div class="metric-value" id="intensityValue">--</div>
+                            <div class="metric-label">Intensity</div>
+                            <div class="metric-desc" id="intensityLabel">Based on energy</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="bodyFeel">--</div>
+                            <div class="metric-label">Body Feel</div>
+                            <div class="metric-desc" id="bodyDesc">From tempo</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="moodValue">--</div>
+                            <div class="metric-label">BPM</div>
+                            <div class="metric-desc" id="moodLabel">Detected</div>
+                        </div>
+                    </div>
+                    
+                </div>
             </div>
         </div>
     </div>
 
     <div class="result-actions">
-        <button class="action-btn" onclick="saveCocktail()">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Save to Menu
-        </button>
-        <button class="action-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="18" cy="5" r="3"></circle>
-                <circle cx="6" cy="12" r="3"></circle>
-                <circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            Share Card
-        </button>
         <button class="action-btn" onclick="remixCocktail()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
             Mix Again
+        </button>
+        <button class="action-btn" onclick="saveCocktail()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Save to Menu
         </button>
     </div>
 </section>
@@ -1211,7 +1554,89 @@
     <div class="cocktail-grid" id="cocktailGrid">
         <!-- Cards will be dynamically added -->
     </div>
+    
+    <div class="history-actions">
+        <button class="cta-button" onclick="remixCocktail()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Mix More
+        </button>
+    </div>
 </section>
+
+<!-- Card Modal Overlay with Flip Card -->
+<div class="card-overlay" id="cardOverlay" onclick="closeCardModal(event)">
+    <div class="card-modal-wrapper" onclick="event.stopPropagation()">
+        <button class="card-modal-close" onclick="forceCloseModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        
+        <div class="flip-card modal-flip-card" id="modalFlipCard" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <!-- FRONT: Cocktail Visual -->
+                <div class="flip-card-front">
+                    <h1 class="cocktail-name" id="modalCocktailName">Cocktail Name</h1>
+                    
+                    <div class="result-vessel">
+                        <div class="vessel-glass">
+                            <div class="liquid-wrapper">
+                                <div class="blob blob-1"></div>
+                                <div class="blob blob-2"></div>
+                                <div class="blob blob-3"></div>
+                            </div>
+                            <div class="bubbles">
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                                <div class="bubble"></div>
+                            </div>
+                            <div class="glass-shine"></div>
+                            <div class="glass-edge"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-hint">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 1l4 4-4 4"></path>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <path d="M7 23l-4-4 4-4"></path>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                        Tap to see recipe
+                    </div>
+                </div>
+                
+                <!-- BACK: Recipe Card -->
+                <div class="flip-card-back">
+                    <div class="recipe-card">
+                        <div class="recipe-item">
+                            <div class="recipe-label">Base Spirit</div>
+                            <div class="recipe-value" id="modalBaseSpirit">Loading...</div>
+                            <div class="recipe-description" id="modalBaseSpiritDesc">Matched to your audio signature.</div>
+                        </div>
+
+                        <div class="recipe-item">
+                            <div class="recipe-label">Ingredients</div>
+                            <div class="recipe-ingredients" id="modalIngredientsList">
+                                <span class="ingredient-tag">Loading...</span>
+                            </div>
+                            <div class="recipe-description" id="modalIngredientsDesc">Crafted from frequency analysis.</div>
+                        </div>
+
+                        <div class="recipe-item">
+                            <div class="recipe-label">Instructions</div>
+                            <div class="recipe-description" id="modalInstructions">Loading...</div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Hidden Audio Element -->
 <audio id="audioPlayer" crossorigin="anonymous"></audio>
@@ -1274,7 +1699,8 @@
             mood: "Contemplative",
             notes: ["Cocoa", "Orange Peel", "Vanilla"],
             colors: ["#2C1810", "#8B4513"],
-            date: "Dec 7, 2025"
+            date: "Dec 7, 2025",
+            drink: { strDrink: 'Midnight Cacao', strCategory: 'Cocktail', strIngredient1: 'Cocoa', strIngredient2: 'Orange Peel', strIngredient3: 'Vanilla', strIngredient4: 'Whiskey', strIngredient5: 'Cream', strInstructions: 'Mix cocoa with whiskey, add orange peel and vanilla, top with cream. Stir gently and serve warm.' }
         },
         {
             name: "Solar Whisper",
@@ -1282,7 +1708,8 @@
             mood: "Hopeful",
             notes: ["Citrus", "Ginger", "Honey"],
             colors: ["#FFD700", "#FF6B35"],
-            date: "Dec 6, 2025"
+            date: "Dec 6, 2025",
+            drink: { strDrink: 'Solar Whisper', strCategory: 'Cocktail', strIngredient1: 'Citrus', strIngredient2: 'Ginger', strIngredient3: 'Honey', strIngredient4: 'Vodka', strIngredient5: 'Sparkling Water', strInstructions: 'Muddle citrus with ginger and honey. Add vodka, shake well, top with sparkling water.' }
         },
         {
             name: "Velvet Storm",
@@ -1290,7 +1717,8 @@
             mood: "Passionate",
             notes: ["Cherry", "Smoke", "Pepper"],
             colors: ["#8B0000", "#4A0E0E"],
-            date: "Dec 5, 2025"
+            date: "Dec 5, 2025",
+            drink: { strDrink: 'Velvet Storm', strCategory: 'Cocktail', strIngredient1: 'Cherry', strIngredient2: 'Smoke', strIngredient3: 'Pepper', strIngredient4: 'Bourbon', strIngredient5: 'Bitters', strInstructions: 'Muddle cherries with pepper. Add bourbon and bitters. Smoke with wood chips and serve.' }
         }
     ];
 
@@ -1305,7 +1733,6 @@
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             setupAudioContext(stream, 'mic');
             document.getElementById('micBtn').classList.add('active');
-            document.getElementById('fileBtn').classList.remove('active');
             document.getElementById('statusText').textContent = 'Listening to your surroundings...';
             document.getElementById('completeBtn').disabled = false;
         } catch (err) {
@@ -1322,7 +1749,6 @@
             audioPlayer.play();
             
             setupAudioContext(audioPlayer, 'file');
-            document.getElementById('fileBtn').classList.add('active');
             document.getElementById('micBtn').classList.remove('active');
             document.getElementById('statusText').textContent = 'Analyzing: ' + file.name;
             document.getElementById('completeBtn').disabled = false;
@@ -1530,7 +1956,9 @@
     function displayResult(cocktail, mood) {
         // Update cocktail name
         document.getElementById('cocktailName').textContent = cocktail.strDrink;
-        document.getElementById('cocktailNameSub').textContent = `${mood.charAt(0).toUpperCase() + mood.slice(1)} Mood Match`;
+        
+        // Update date
+        document.getElementById('resultDate').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
         // Update base spirit
         const ingredients = extractIngredients(cocktail);
@@ -1606,11 +2034,18 @@
         resetMixer();
     }
 
+    function viewPastMix() {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('history-screen').classList.add('active');
+        document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+        document.querySelectorAll('.menu-link')[2].classList.add('active');
+        renderHistory();
+    }
+
     function resetMixer() {
         document.getElementById('completeBtn').disabled = true;
         document.getElementById('statusText').textContent = 'Select audio source to begin...';
         document.getElementById('micBtn').classList.remove('active');
-        document.getElementById('fileBtn').classList.remove('active');
         document.getElementById('bpmValue').textContent = '--';
         document.getElementById('energyValue').textContent = '--';
         document.getElementById('moodDetected').textContent = '--';
@@ -1631,25 +2066,144 @@
             mood: currentCocktail.mood.charAt(0).toUpperCase() + currentCocktail.mood.slice(1),
             notes: extractIngredients(currentCocktail.drink).slice(0, 3),
             colors: currentCocktail.colors,
-            date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+            date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            drink: currentCocktail.drink
         });
         
         alert('Saved to your Mood Menu!');
     }
 
+    let selectedCocktailIndex = null;
+
     function renderHistory() {
         const grid = document.getElementById('cocktailGrid');
-        grid.innerHTML = savedCocktails.map(cocktail => `
-            <div class="history-card">
-                <div class="card-color-bar" style="background: linear-gradient(90deg, ${cocktail.colors[0]}, ${cocktail.colors[1]})"></div>
-                <h3 class="card-name">${cocktail.name}</h3>
-                <p class="card-mood">${cocktail.mood}</p>
-                <div class="card-notes">
-                    ${cocktail.notes.map(note => `<span class="card-note">${note}</span>`).join('')}
+        grid.innerHTML = savedCocktails.map((cocktail, index) => {
+            const ingredients = cocktail.drink ? extractIngredients(cocktail.drink) : cocktail.notes;
+            const instructions = cocktail.drink ? cocktail.drink.strInstructions : 'Mix with care and enjoy.';
+            
+            return `
+            <div class="history-flip-card" onclick="this.classList.toggle('flipped')" 
+                 style="--blend-primary: ${cocktail.colors[0]}; --blend-secondary: ${cocktail.colors[1]};">
+                <div class="flip-card-inner">
+                    <!-- FRONT -->
+                    <div class="flip-card-front">
+                        <h1 class="cocktail-name" style="text-shadow: 0 0 20px ${cocktail.colors[0]}, 0 0 40px ${cocktail.colors[1]};">${cocktail.name}</h1>
+                        
+                        <div class="result-vessel">
+                            <div class="vessel-glass">
+                                <div class="liquid-wrapper">
+                                    <div class="blob blob-1" style="background: ${cocktail.colors[0]}; filter: blur(20px);"></div>
+                                    <div class="blob blob-2" style="background: ${cocktail.colors[1]}; filter: blur(20px);"></div>
+                                    <div class="blob blob-3" style="background: #22D3EE; opacity: 0.7; filter: blur(15px);"></div>
+                                </div>
+                                <div class="glass-shine"></div>
+                                <div class="glass-edge"></div>
+                            </div>
+                        </div>
+                        
+                        <p class="card-date">${cocktail.date}</p>
+                    </div>
+                    
+                    <!-- BACK -->
+                    <div class="flip-card-back">
+                        <div class="recipe-card">
+                            <div class="recipe-item">
+                                <div class="recipe-label">Base Spirit</div>
+                                <div class="recipe-value">${ingredients[0] || 'Spirit Base'}</div>
+                                <div class="recipe-description">Primary ingredient for your ${cocktail.mood.toLowerCase()} mood.</div>
+                            </div>
+
+                            <div class="recipe-item">
+                                <div class="recipe-label">Ingredients</div>
+                                <div class="recipe-ingredients">
+                                    ${ingredients.slice(0, 5).map(ing => `<span class="ingredient-tag">${ing}</span>`).join('')}
+                                </div>
+                            </div>
+
+                            <div class="recipe-item">
+                                <div class="recipe-label">Instructions</div>
+                                <div class="recipe-description">${instructions}</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <p class="card-date">${cocktail.date}</p>
             </div>
-        `).join('');
+        `}).join('');
+    }
+
+    function openCardModal(index) {
+        selectedCocktailIndex = index;
+        const cocktail = savedCocktails[index];
+        if (!cocktail) return;
+
+        // Set colors for glow effect
+        document.documentElement.style.setProperty('--blend-primary', cocktail.colors[0]);
+        document.documentElement.style.setProperty('--blend-secondary', cocktail.colors[1]);
+
+        // Populate modal flip card
+        document.getElementById('modalCocktailName').textContent = cocktail.name;
+        
+        if (cocktail.drink) {
+            const drink = cocktail.drink;
+            const mood = cocktail.mood.toLowerCase();
+            const ingredients = extractIngredients(drink);
+            
+            document.getElementById('modalBaseSpirit').textContent = ingredients[0] || 'Spirit Base';
+            document.getElementById('modalBaseSpiritDesc').textContent = `Primary ingredient matched to your ${mood} audio signature.`;
+            
+            document.getElementById('modalIngredientsList').innerHTML = ingredients.slice(0, 6).map(ing => 
+                `<span class="ingredient-tag">${ing}</span>`
+            ).join('');
+            document.getElementById('modalIngredientsDesc').textContent = `${ingredients.length} ingredients harmonized with your music's frequencies.`;
+            
+            document.getElementById('modalInstructions').textContent = drink.strInstructions || 'Mix with care and enjoy.';
+        }
+
+        // Show overlay with flip card
+        document.getElementById('cardOverlay').classList.add('active');
+        document.getElementById('modalFlipCard').classList.remove('flipped');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCardModal(event) {
+        if (event.target === event.currentTarget) {
+            forceCloseModal();
+        }
+    }
+
+    function forceCloseModal() {
+        document.getElementById('cardOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function viewFullRecipe() {
+        if (selectedCocktailIndex === null) return;
+        const index = selectedCocktailIndex;
+        forceCloseModal();
+        setTimeout(() => viewSavedCocktail(index), 300);
+    }
+
+    function remixFromSaved() {
+        forceCloseModal();
+        setTimeout(() => remixCocktail(), 300);
+    }
+
+    function viewSavedCocktail(index) {
+        const cocktail = savedCocktails[index];
+        if (!cocktail || !cocktail.drink) return;
+        
+        // Set colors
+        document.documentElement.style.setProperty('--blend-primary', cocktail.colors[0]);
+        document.documentElement.style.setProperty('--blend-secondary', cocktail.colors[1]);
+        
+        // Display the result
+        displayResult(cocktail.drink, cocktail.mood.toLowerCase());
+        
+        // Navigate to result screen
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('result-screen').classList.add('active');
+        document.querySelectorAll('.menu-link').forEach(link => link.classList.remove('active'));
+        document.querySelectorAll('.menu-link')[1].classList.add('active');
     }
 
     // ========================================
